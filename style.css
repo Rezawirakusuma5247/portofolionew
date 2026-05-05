@@ -1,0 +1,523 @@
+:root {
+    --primary-color: #4a90e2;
+    --dark-color: #2c3e50;
+    --light-bg: #f4f7f6;
+    --text-color: #333;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: var(--light-bg);
+}
+
+/* Navbar */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 10%;
+    background: #fff;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+nav .logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+nav .logo span { color: var(--primary-color); }
+
+nav ul { display: flex; list-style: none; }
+
+nav ul li a {
+    text-decoration: none;
+    color: var(--dark-color);
+    margin-left: 30px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+nav ul li a.active, nav ul li a:hover {
+    color: var(--primary-color);
+}
+
+/* Hero Section */
+.hero {
+    padding: 80px 10%;
+    display: flex;
+    align-items: center;
+    min-height: 80vh;
+}
+
+.hero-content {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.hero-text h3 { color: var(--primary-color); font-weight: 400; }
+.hero-text h1 { font-size: 3.5rem; margin-bottom: 10px; line-height: 1.2; }
+.hero-text p { font-size: 1.2rem; color: #666; margin-bottom: 30px; }
+
+.stats-container {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.stat-box {
+    background: #fff;
+    padding: 15px 25px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+.btn {
+    padding: 12px 30px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    display: inline-block;
+    transition: 0.3s;
+}
+
+.btn-primary { background: var(--primary-color); color: #fff; border: 2px solid var(--primary-color); }
+.btn-secondary { border: 2px solid var(--primary-color); color: var(--primary-color); margin-left: 15px; }
+
+.btn:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(74, 144, 226, 0.3); }
+
+.hero-image img {
+    width: 100%;
+    border-radius: 30px;
+    box-shadow: 20px 20px 0px var(--primary-color);
+}
+
+/* About Section */
+.about { padding: 100px 10%; background: #fff; }
+.section-title { font-size: 2.5rem; margin-bottom: 40px; position: relative; }
+.section-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background: var(--primary-color);
+    margin-top: 10px;
+}
+
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
+
+blockquote {
+    border-left: 5px solid var(--primary-color);
+    padding: 10px 20px;
+    margin: 20px 0;
+    font-style: italic;
+    background: #f9f9f9;
+}
+
+.skill-tags span {
+    display: inline-block;
+    background: #eee;
+    padding: 8px 15px;
+    margin: 5px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+}
+
+/* Layout About Section */
+.about-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-top: 30px;
+}
+
+.about-description p {
+    margin-bottom: 15px;
+    text-align: justify;
+}
+
+.personal-details {
+    display: flex;
+    gap: 20px;
+    margin-top: 20px;
+    font-size: 0.9rem;
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+/* Accordion Styles */
+.skills-accordion {
+    background: #fff;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.skills-accordion h3 {
+    margin-bottom: 20px;
+    color: var(--dark-color);
+}
+
+.accordion-item {
+    border-bottom: 1px solid #eee;
+    margin-bottom: 10px;
+}
+
+.accordion-header {
+    width: 100%;
+    padding: 15px;
+    background: none;
+    border: none;
+    text-align: left;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--dark-color);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    transition: 0.3s;
+}
+
+.accordion-header:hover {
+    color: var(--primary-color);
+}
+
+.accordion-header::after {
+    content: '+';
+    font-size: 1.2rem;
+}
+
+.accordion-item.active .accordion-header::after {
+    content: '-';
+}
+
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out;
+}
+
+.accordion-item.active .accordion-content {
+    max-height: 300px; /* Sesuaikan dengan isi */
+    padding-bottom: 15px;
+}
+
+.accordion-content ul {
+    list-style: none;
+    padding-left: 15px;
+}
+
+.accordion-content ul li {
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+}
+
+/* Footer Styles */
+footer {
+    background: var(--dark-color);
+    color: #fff;
+    padding: 60px 10% 20px;
+    margin-top: 100px;
+}
+
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 20px;
+}
+
+.footer-logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.footer-logo span {
+    color: var(--primary-color);
+}
+
+.footer-content p {
+    max-width: 500px;
+    color: #bdc3c7;
+    font-size: 0.95rem;
+}
+
+.social-links {
+    display: flex;
+    gap: 20px;
+}
+
+.social-links a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.3s;
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+.social-links a:hover {
+    color: var(--primary-color);
+    opacity: 1;
+}
+
+.footer-bottom {
+    margin-top: 50px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    font-size: 0.8rem;
+    color: #7f8c8d;
+    text-align: center;
+}
+
+/* Sedikit perbaikan pada Accordion Content List */
+.accordion-content ul li strong {
+    color: var(--primary-color);
+}
+
+/* Update pada Accordion Content */
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1); /* Animasi lebih smooth */
+    background-color: #f9fbff; /* Beri warna background tipis saat terbuka */
+    border-radius: 0 0 8px 8px;
+}
+
+.accordion-item.active .accordion-content {
+    max-height: 500px; /* Nilai besar agar konten tidak terpotong */
+    padding: 10px 15px 20px 15px;
+}
+
+/* Animasi rotasi icon + jadi - */
+.accordion-header::after {
+    content: '+';
+    font-size: 1.5rem;
+    transition: transform 0.3s ease;
+}
+
+.accordion-item.active .accordion-header::after {
+    content: '-';
+    transform: rotate(180deg);
+}
+
+/* Hover effect pada stat-box di Hero */
+.stat-box {
+    transition: all 0.3s ease;
+    cursor: default;
+}
+
+.stat-box:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 20px rgba(74, 144, 226, 0.2);
+    border-bottom: 3px solid var(--primary-color);
+}
+
+.achievements {
+    padding: 80px 10%;
+    background: #fff;
+    text-align: center;
+}
+
+.section-subtitle {
+    margin-bottom: 50px;
+    color: #777;
+}
+
+.cert-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.cert-card {
+    background: #fdfdfd;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #eee;
+    transition: 0.3s;
+}
+
+.cert-card:hover {
+    transform: scale(1.03);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.cert-img {
+    width: 100%;
+    height: 160px; /* Tinggi seragam */
+    overflow: hidden;
+    background: #e0e0e0;
+}
+
+.cert-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Agar gambar tidak gepeng */
+    transition: 0.5s;
+}
+
+.cert-card:hover .cert-img img {
+    transform: scale(1.1); /* Efek zoom saat hover */
+}
+
+.cert-info {
+    padding: 15px;
+    text-align: left;
+}
+
+.cert-info h4 {
+    font-size: 0.95rem;
+    margin-bottom: 5px;
+    color: var(--dark-color);
+}
+
+.cert-info p {
+    font-size: 0.8rem;
+    color: var(--primary-color);
+    font-weight: 500;
+}
+
+.cert-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* Gunakan contain agar gambar tidak terpotong saat diputar */
+    transition: 0.5s;
+    
+    /* Gunakan ini jika SEMUA foto sertifikatmu vertikal dan ingin jadi horizontal */
+    transform: rotate(-90deg); 
+}
+
+/* Jika hanya beberapa yang perlu diputar, buatkan class khusus */
+.rotate-landscape {
+    transform: rotate(-90deg) !important;
+    /* Kadang perlu penyesuaian scale agar gambar memenuhi kotak setelah diputar */
+    scale: 1.4; 
+}
+
+/* ==========================================
+   RESPONSIVE STYLES (Media Queries)
+   ========================================== */
+
+/* Tablet & iPad (Layar di bawah 1024px) */
+@media (max-width: 1024px) {
+    nav {
+        padding: 20px 5%;
+    }
+    
+    .hero, .about, .achievements {
+        padding: 60px 5%;
+    }
+
+    .hero-text h1 {
+        font-size: 2.8rem;
+    }
+}
+
+/* Mobile Landscape & Tablet Kecil (Layar di bawah 768px) */
+@media (max-width: 768px) {
+    /* Navbar Mobile */
+    nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav ul {
+        gap: 10px;
+    }
+
+    nav ul li a {
+        margin-left: 15px;
+        font-size: 0.9rem;
+    }
+
+    /* Hero Section Mobile */
+    .hero {
+        min-height: auto;
+    }
+
+    .hero-content {
+        grid-template-columns: 1fr; /* Jadi 1 kolom */
+        text-align: center;
+    }
+
+    .hero-text h1 {
+        font-size: 2.2rem;
+    }
+
+    .stats-container {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .hero-image {
+        order: -1; /* Gambar naik ke atas teks di HP */
+        margin-bottom: 30px;
+    }
+
+    .hero-image img {
+        box-shadow: 10px 10px 0px var(--primary-color); /* Shadow diperkecil */
+    }
+
+    /* About Section Mobile */
+    .about-grid, .about-container {
+        grid-template-columns: 1fr;
+    }
+
+    .section-title {
+        font-size: 2rem;
+        text-align: center;
+    }
+
+    .section-title::after {
+        margin: 10px auto 0; /* Garis tengah */
+    }
+
+    .personal-details {
+        justify-content: center;
+    }
+}
+
+/* Mobile Portrait (HP Kecil di bawah 480px) */
+@media (max-width: 480px) {
+    .hero-text h1 {
+        font-size: 1.8rem;
+    }
+
+    .btn {
+        width: 100%;
+        margin-left: 0 !important;
+        margin-bottom: 10px;
+    }
+
+    .stat-box {
+        width: 100%;
+    }
+
+    .cert-grid {
+        grid-template-columns: 1fr; /* Sertifikat satu-satu ke bawah */
+    }
+
+    .rotate-landscape {
+        scale: 1.1; /* Penyesuaian rotasi di layar kecil */
+    }
+    
+    footer {
+        padding: 40px 5% 20px;
+    }
+}
